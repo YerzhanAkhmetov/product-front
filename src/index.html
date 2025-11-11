@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- <link rel="stylesheet" href="/dist/index.css" type="text/css" /> -->
+    <title>QPICK</title>
+</head>
+
+<body>
+    <div class="shop">
+        <header class="header">
+            <nav class="header-nav">
+                <div class="header-nav-logo">QPICK</div>
+                <div class="call-me">Связаться с нами</div>
+                <div class="header-nav-icons">
+                    <img src="./images/like.png" alt="" class="header-nav-icons-like">
+                    <img src="./images/basket.png" alt="" class="header-nav-icons-basket">
+                    <a href="./auth.html" class="link-home">
+                        <img src="./images/person.png" alt="" class="header-nav-icons-person">
+                    </a>
+                </div>
+            </nav>
+            <div class="header-banner">
+                <div class="header-banner-fon">
+                    <p class="header-banner-fon-text">Аксессуары для
+                        Iphone 13 Pro Max</p>
+
+                </div>
+                <img src="./images/iPhone.png" alt="" class="header-banner-phone">
+            </div>
+        </header>
+
+        <div class="container-category">
+
+            <select class="container-category-section-cart-list" id="categoryList">
+                <option class="container-category-section-cart-list-li" value="Все">Все</option>
+                <option class="container-category-section-cart-list-li" value="Ноутбуки">Ноутбуки
+                </option>
+                <option class="container-category-section-category-cart-list-li" value="Смартфоны">Смартфоны</option>
+                <option class="container-category-section-category-cart-list-li" value="Телевизоры">Телевизоры
+                </option>
+            </select>
+
+            <select class="container-category-select-cart-list" id="priceList">
+                <option class="container-category-select-cart-list-li" value="Sort">Все</option>
+                <option class="container-category-select-cart-list-li" value="up">По возрастанию цены
+                </option>
+                <option class="container-category-select-cart-list-li" value="down">По убыванию цены
+                </option>
+            </select>
+
+            <div class="container-category-search">
+                <input class="container-category-search-input" id="searchInput" type="text" placeholder="Поиск" />
+
+                <img class="container-category-search-btn" src="./images/search.png" alt="">
+                <img class="container-category-search-clean" src="./images/clean.png" alt="">
+            </div>
+        </div>
+
+        <div class="main">
+            <div class="main-goods">
+                <!-- 
+                <div class="cards">
+                    <div class="cards-top">
+                        <img class="cards-img" src="./images/mobile/Смартфон Apple iPhone 13 4.128GB Midnight.jpg"
+                            alt="" />
+                    </div>
+                    <div class="cards-bottom">
+                        <h2 class="cards-h2">iPhone 12 Pro Max 128GB Graphite </h2>
+                        <div class="cards-price">299 990 ₸</div>
+                        <div class="cards-baskets">
+                            <div class="cards-basket">
+                                <p class="cards-basket-text">В корзину</p>
+                                <img class="cards-basket-img" src="./images/basket.png" alt="">
+                            </div>
+                            <img src="./images/like.png" alt="" class="cards-baskets-like">
+                        </div>
+                    </div>
+                </div> -->
+            </div>
+        </div>
+
+        <footer class="footer">
+            <div class="footer-logo">QPICK</div>
+            <div class="footer-nav">
+                <ul class="footer-nav-ul">
+                    <li class="footer-nav-li">Избранное</li>
+                    <li class="footer-nav-li">Корзина</li>
+                    <li class="footer-nav-li">Контакты</li>
+                </ul>
+            </div>
+            <div class="footer-txt">Условия сервиса</div>
+            <div class="footer-images">
+                <img src="./images/instagramm.png" alt="" class="footer-images-image">
+                <img src="./images/vk.png" alt="" class="footer-images-image-vk">
+                <img src=" ./images/ws.png" alt="" class=" footer-images-image">
+                <img src=" ./images/tg.png" alt="" class=" footer-images-image">
+            </div>
+        </footer>
+    </div>
+
+    <div id="myModalMain" class="modal">
+        <div class="modal-content">
+            <!-- <h2 class="modal-content-h2">Товар</h2> -->
+            <div class="center">
+                <span class="close">&times;</span>
+                <div class="left">
+                    <img id="preview-image" />
+                </div>
+
+                <div class="right">
+                    <label class="modal-content-name">Название товара:</label>
+                     <input type="text" class="name" />
+<!--                     <label class="modal-content-category">Категория товара:</label>-->
+<!--                     <input type="text" class="category" />-->
+                    <label class="modal-content-description" for="description">Описание товара:</label>
+                    <!-- <textarea id="description" class="description"></textarea> -->
+                    <div class="description"></div>
+                    <label class="modal-content-price">Цена товара:</label>
+                    <div class="price-modal"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Модальное окно Корзина -->
+    <div id="myModalBasket" class="modal-basket">
+        <div class="modal-content-basket">
+            <span class="close-basket">&times;</span>
+            <div class="modal-content-basket-center">
+                <h2 class="modal-content-basket-h2">Ваш заказ</h2>
+                <img class="modal-content-basket-img" src="./images/basketPage.jpg" alt="">
+                <img src="./images/empty.png" alt="" class="empty-picture-basket">
+                <div class="basket-containers">
+                    <!-- <div class="basket-container">
+                        <div class="basket-container-number">1</div>
+                        <div class="basket-container-prod">
+                            <div class="basket-container-name">Товар</div>
+                            <div class="basket-container-price">12312321</div>
+                        </div>
+                        <img src="./images/delete.png" alt="" class="basket-container-delete">
+                    </div> -->
+                </div>
+                <button class="basket-container-btn">Оформить заказ</button>
+            </div>
+        </div>
+    </div>
+
+
+    <!-- //модальное окно Лайки -->
+    <div id="myModalFavourite" class="modal-favourite">
+        <div class="modal-content-favourite">
+            <span class="close-favourite">&times;</span>
+            <div class="modal-content-favourite-center">
+                <h2 class="modal-content-favourite-h2">Избранное</h2>
+                <img class="modal-content-favourite-img" src="./images/likeProduct.jpg" alt="">
+                <img src="./images/empty.png" alt="" class="empty-picture">
+                <div class="favourite-containers">
+                    <!-- <div class="favourite-container">
+                        <div class="favourite-container-number">1</div>
+                        <div class="favourite-container-prod">
+                            <div class="favourite-container-name">Товар</div>
+                            <div class="favourite-container-name">12312321</div>
+                        </div>
+                        <img src="./images/delete.png" alt="" class="favourite-container-delete">
+                    </div> -->
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- //модальное окно успех -->
+    <div class="modal-success">
+        <div class="modal-content-success">
+            <h2 class="modal-content-success-h2">Заказ оформлен успешно!</h2>
+        </div>
+    </div>
+
+    <div class="modal-call-me">
+        <div class="modal-call-me-content">
+            <div class="modal-call-me-content-title">ОБРАТНАЯ СВЯЗЬ</div>
+            <input class="modal-call-me-content-name" type="text" placeholder="Name">
+            <input class="modal-call-me-content-email" type="text" placeholder="Email">
+            <textarea class="modal-call-me-content-text"></textarea>
+            <button class="modal-call-me-content-btn">Отправить</button>
+        </div>
+    </div>
+
+
+    <script type="module" src="index.js"></script>
+</body>
+
+</html>

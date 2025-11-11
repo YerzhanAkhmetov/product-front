@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- <link rel="stylesheet" href="/dist/index.css" type="text/css" /> -->
+    <title>QPICK</title>
+</head>
+
+<body>
+    <div class="shop">
+        <header class="header">
+            <nav class="header-nav">
+                <div class="header-nav-logo">QPICK</div>
+                <div class="header-nav-icons">
+                    <p class="header-nav-icons-admin"></p>
+                    <div class="link"></div>
+                    <a href="./index.html" class="link-home">
+                        <img src="./images/exit.png" alt="" class="header-nav-icons-exit">
+
+                    </a>
+                </div>
+            </nav>
+            <div class="header-banner">
+                <div class="header-banner-fon">
+                    <p class="header-banner-fon-text">Аксессуары для
+                        Iphone 13 Pro Max</p>
+
+                </div>
+                <img src="./images/iPhone.png" alt="" class="header-banner-phone">
+            </div>
+        </header>
+
+        <section class="section-products">
+            <h2 class="section-products-h2">Каталог товаров</h2>
+            <div class="section-products-add">
+                <button class="section-products-add-btn">Добавить</button>
+                <img src="./images/add.png" alt="" class="section-products-img">
+                <!-- 
+            </div>
+                     element.className = "section-product";
+                    <div class="section-product-id">${this.id}</div>
+                <div class="section-product-name">${this.name}</div>
+                <div class="section-product-detail">
+                    <div class="section-product-category">${this.category}</div>
+                    <div class="section-product-price">${this.price}</div>
+                    <div class="section-product-btns">
+                        <img src="./images/edit.png" alt="" class="section-product-btns-edit" >
+                        <img src="./images/delete.png" alt="" class="section-product-btns-delete">
+                    </div>
+                </div> -->
+            </div>
+        </section>
+
+        <footer class="footer">
+            <div class="footer-logo">QPICK</div>
+            <div class="footer-nav">
+                <ul class="footer-nav-ul">
+                    <li class="footer-nav-li">Избранное</li>
+                    <li class="footer-nav-li">Корзина</li>
+                    <li class="footer-nav-li">Контакты</li>
+                </ul>
+            </div>
+            <div class="footer-txt">Условия сервиса</div>
+            <div class="footer-images">
+                <img src="./images/instagramm.png" alt="" class="footer-images-image">
+                <img src="./images/vk.png" alt="" class="footer-images-image-vk">
+                <img src=" ./images/ws.png" alt="" class=" footer-images-image">
+                <img src=" ./images/tg.png" alt="" class=" footer-images-image">
+            </div>
+        </footer>
+    </div>
+
+    <div id="myModal" class="modal">
+        <div class="modal-content">
+            <!-- <h2 class="modal-content-h2">Товар</h2> -->
+            <div class="center">
+                <span class="close">&times;</span>
+                <div class="left">
+                    <img id="preview-image" />
+                    <input type="file" id="update-image" class="file-image" />
+                    <button class="btn-update">Изменить товар</button>
+                </div>
+
+                <div class="right">
+                    <label class="modal-content-name">Название товара:</label>
+                    <input type="text" class="name" />
+                    <label class="modal-content-category">Категория товара:</label>
+                    <input type="text" class="category" />
+                    <label class="modal-content-description" for="description">Описание товара:</label>
+                    <textarea id="description" class="description"></textarea>
+                    <label class="modal-content-price">Цена товара:</label>
+                    <input type="number" class="price" />
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="myModalAdd" class="modal-add">
+        <div class="modal-content-add">
+            <!-- <h2 class="modal-content-h2">Товар</h2> -->
+            <div class="center-add">
+                <span class="close-add">&times;</span>
+                <div class="left-add">
+                    <img id="preview-image-add" />
+                    <input type="file" id="update-image-add" class="file-image-add" />
+                    <button class="btn-add">Добавить товар</button>
+                </div>
+
+                <div class="right-add">
+                    <label class="modal-content-add-name">Название товара:</label>
+                    <input type="text" class="name-add" />
+                    <label class="modal-content-add-category">Категория товара:</label>
+                    <input type="text" class="category-add" />
+                    <label class="modal-content-add-description" for="description-add">Описание товара:</label>
+                    <textarea id="description-add" class="description-add"></textarea>
+                    <label class="modal-content-add-price">Цена товара:</label>
+                    <input type="number" class="price-add" />
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+    <script type="module" src="./admin.js"></script>
+</body>
+
+</html>

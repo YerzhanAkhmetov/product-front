@@ -1,0 +1,911 @@
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@600&family=Poppins&display=swap');
+
+$sizePage   :1280px;
+$bgcolorMain:#EAEAEA;
+
+@mixin flexCenter ($val) {
+    display        : flex;
+    flex-direction : $val;
+    justify-content: center;
+    align-items    : center;
+}
+
+
+
+* {
+    box-sizing   : border-box;
+    // border    : 1px solid red;
+    padding      : 0;
+    margin       : 0;
+}
+
+body {
+    background-color: #EAEAEA;
+
+    // background-color: #EAEAEA;
+    font-family: 'Montserrat', sans-serif;
+    @include flexCenter (column);
+}
+
+.shop {
+    // background-color: #EAEAEA;
+    font-family: 'Montserrat', sans-serif;
+    @include flexCenter (column);
+
+}
+
+.header {
+    width          : $sizePage;
+    height         : 300px;
+    display        : flex;
+    flex-direction : column;
+    justify-content: center;
+    align-items    : center;
+
+    &-nav {
+        width              : 100%;
+        // height: 50px;
+        display            : flex;
+        flex-direction     : row;
+        justify-content    : space-between;
+        align-items        : center;
+        // background-color: white;
+        // padding         : 5px;
+        box-shadow         : 0 0 10px 1px rgba(0, 0, 0, 0.5);
+        border-radius      : 5px;
+        padding            : 15px;
+        background-color   : white;
+
+        &-logo {
+            font-size  : 25px;
+            font-weight: 700;
+        }
+
+        &-icons {
+            display        : flex;
+            flex-direction : row;
+            justify-content: space-between;
+            align-items    : center;
+            width          : 100px;
+
+
+            &-like {
+                width : 23px;
+                height: 23px;
+                cursor: pointer;
+            }
+
+            &-basket {
+                width : 23px;
+                height: 23px;
+                cursor: pointer;
+            }
+
+            &-person {
+                width : 23px;
+                height: 23px;
+                cursor: pointer;
+            }
+
+            &-exit {
+                width : 23px;
+                height: 23px;
+                cursor: pointer;
+            }
+        }
+    }
+
+    &-banner {
+        width          : 100%;
+        height         : 190px;
+        display        : flex;
+        flex-direction : row;
+        justify-content: center;
+        align-items    : center;
+        position       : relative;
+        margin-top     : 22px;
+
+        &-fon {
+            width           : 100%;
+            height          : 190px;
+            background-color: black;
+            display         : flex;
+            flex-direction  : row;
+            border-radius   : 20px;
+            align-items     : center;
+
+            &-text {
+                color      : white;
+                width      : 350px;
+                font-size  : 30px;
+                margin-left: 260px;
+                text-align : center;
+            }
+
+
+        }
+
+        &-phone {
+            position: absolute;
+            bottom  : -20px;
+            right   : 160px;
+        }
+    }
+
+}
+
+//блок категории
+.container-category {
+    display        : flex;
+    flex-direction : row;
+    align-items    : center;
+    justify-content: space-between;
+    width          : $sizePage;
+    height         : 70px;
+}
+
+.container-category-section-cart-list {
+    width           : 200px;
+    font-size       : 16px;
+    padding         : 10px;
+    margin-bottom   : 5px;
+    display         : flex;
+    justify-content : space-between;
+    cursor          : pointer;
+    background-color: white;
+}
+
+
+.container-category-select-cart-list {
+    width           : 300px;
+    font-size       : 16px;
+    padding         : 10px;
+    margin-bottom   : 5px;
+    display         : flex;
+    justify-content : space-between;
+    cursor          : pointer;
+    background-color: white;
+}
+
+
+.container-category-search {
+    width : 400px;
+    height: 40px;
+    @include flexCenter(row)
+}
+
+.container-category-search-input {
+    width        : 100%;
+    height       : 100%;
+    font-size    : 16px;
+    padding      : 10px;
+    margin-bottom: 5px;
+    display      : flex;
+    cursor       : pointer;
+    border       : 1px solid black;
+
+    &::placeholder {
+        color: black;
+    }
+}
+
+.container-category-search-btn {
+    width           : 40px;
+    height          : 40px;
+    font-size       : 16px;
+    padding         : 10px;
+    margin-bottom   : 5px;
+    display         : flex;
+    cursor          : pointer;
+    background-color: $bgcolorMain;
+    border          : 1px solid black;
+
+    &::placeholder {
+        color: black;
+
+    }
+}
+
+.container-category-search-clean {
+    width           : 40px;
+    height          : 40px;
+    font-size       : 16px;
+    padding         : 10px;
+    margin-bottom   : 5px;
+    display         : flex;
+    cursor          : pointer;
+    background-color: $bgcolorMain;
+    border          : 1px solid black;
+
+    &::placeholder {
+        color: black;
+
+    }
+}
+
+.main {
+    width: $sizePage;
+    @include flexCenter(column);
+    margin-top: 20px;
+
+    &-goods {
+        width                : $sizePage;
+        display              : grid;
+        grid-template-columns: 1fr 1fr 1fr 1fr;
+        gap                  : 27px;
+
+        padding-bottom: 80px;
+
+        .cards {
+            display         : flex;
+            flex-direction  : column;
+            justify-content : space-between;
+            align-items     : center;
+            box-shadow      : 0 0 10px 1px rgba(0, 0, 0, 0.5);
+            padding         : 20px;
+            border-radius   : 10px;
+            width           : 300px;
+            cursor          : pointer;
+            background-color: white;
+            margin-top      : 20px;
+
+            &-top {
+                width: 100%;
+                @include flexCenter(row);
+                margin-top      : 20px;
+                background-color: white;
+                padding         : 10px;
+            }
+
+            &-bottom {
+                width          : 100%;
+                display        : flex;
+                flex-direction : column;
+                justify-content: space-between;
+                align-items    : center;
+                text-align     : center;
+                margin-top     : 20px;
+            }
+
+            &-img {
+                width        : 200px;
+                border-radius: 10px;
+            }
+
+            &-h2 {
+                font-size: 18px;
+                width    : 100%;
+            }
+
+            &-price {
+
+                display        : flex;
+                flex-direction : column;
+                justify-content: center;
+                align-items    : center;
+                font-size      : 22px;
+                padding-right  : 5px;
+
+            }
+
+            &-block {
+                margin-top     : 20px;
+                width          : 100%;
+                display        : flex;
+                flex-direction : row;
+                justify-content: center;
+                align-items    : center;
+
+            }
+
+            &-baskets {
+                @include flexCenter(row);
+                width     : 100%;
+                margin-top: 20px;
+
+                &-like {
+                    width      : 23px;
+                    height     : 23px;
+                    margin-left: 15px;
+                    cursor     : pointer;
+                }
+            }
+
+
+            &-basket {
+
+                width        : 100%;
+                height       : 40px;
+                border-radius: 10px;
+                @include flexCenter(column);
+                cursor          : pointer;
+                position        : relative;
+                background-color: $bgcolorMain;
+
+                &-text {
+                    width          : 100%;
+                    height         : 40px;
+                    border-radius  : 10px;
+                    display        : flex;
+                    flex-direction : column;
+                    justify-content: center;
+                    align-items    : center;
+                    cursor         : pointer;
+                }
+
+                &-img {
+
+                    position : absolute;
+                    top      : 50%;
+                    transform: translateY(-50%);
+                    right    : 15px;
+                    width    : 20px;
+                    height   : 20px;
+                    cursor   : pointer;
+                }
+
+                &:hover {
+                    background-color: black;
+                    color           : white;
+
+                }
+            }
+        }
+    }
+
+
+}
+
+.footer {
+    width           : $sizePage;
+    display         : flex;
+    flex-direction  : row;
+    justify-content : space-around;
+    align-items     : center;
+    box-shadow      : 0 0 10px 1px rgba(0, 0, 0, 0.5);
+    height          : 150px;
+    margin-top      : 50px;
+    border-radius   : 50px 50px 0 0;
+    background-color: white;
+}
+
+.footer-nav-ul {
+    list-style    : none;
+    display       : flex;
+    flex-direction: column;
+    gap           : 5px;
+}
+
+.footer-logo {
+
+    font-size  : 25px;
+    font-weight: 700;
+}
+
+.footer-images {
+    @include flexCenter(row);
+    gap: 10px;
+
+    &-image {
+
+        width : 25px;
+        height: 25px;
+
+        &-vk {
+            width : 30px;
+            height: 30px;
+        }
+    }
+
+}
+
+
+//Модальное окно
+.modal {
+    display         : none;
+    position        : fixed;
+    z-index         : 1;
+    left            : 0;
+    top             : 0;
+    width           : 100%;
+    height          : 100%;
+    overflow        : auto;
+    background-color: rgba(0, 0, 0, 0.5);
+}
+
+.modal-content {
+    background-color: #fefefe;
+    margin          : 10% auto;
+    padding         : 20px;
+    border-radius   : 10px;
+    box-shadow      : 0px 0px 10px rgba(0, 0, 0, 0.3);
+    width           : 50%;
+
+
+    &-name {
+        padding   : 10px;
+        font-size : 26px;
+        text-align: center;
+    }
+
+    &-price {
+        padding  : 10px;
+        font-size: 26px;
+    }
+
+    &-description {
+        padding  : 10px;
+        font-size: 26px;
+
+    }
+}
+
+.name {
+    width     : 100%;
+    padding   : 10px;
+    font-size : 16px;
+    text-align: center;
+}
+
+.price-modal {
+    width     : 50%;
+    padding   : 10px;
+    font-size : 26px;
+    text-align: center;
+
+}
+
+.description {
+    font-size    : 14px;
+    width        : 80%;
+    height       : 100px;
+    padding      : 5px;
+    border       : 1px solid gray;
+    border-radius: 5px;
+    resize       : vertical;
+    text-align   : center;
+    width        : 100%;
+}
+
+.center {
+    display        : flex;
+    flex-direction : row;
+    align-items    : center;
+    justify-content: space-around;
+}
+
+.left {
+    display        : flex;
+    flex-direction : column;
+    align-items    : center;
+    justify-content: center;
+
+}
+
+.right {
+    display        : flex;
+    flex-direction : column;
+    align-items    : center;
+    justify-content: center;
+    width          : 450px;
+    border-left    : 2px solid black;
+    padding-left   : 25px;
+}
+
+
+.modal-success {
+    display         : none;
+    position        : fixed;
+    z-index         : 2;
+    left            : 0;
+    top             : 100px;
+    width           : 100%;
+    height          : 100%;
+    overflow        : auto;
+    background-color: rgba(0, 0, 0, 0.5);
+    width           : 100%;
+}
+
+.modal-content-success {
+    background-color: #fefefe;
+    margin          : 10% auto;
+    padding         : 40px;
+    border-radius   : 10px;
+    box-shadow      : 0px 0px 10px rgba(0, 0, 0, 0.3);
+    width           : 40%;
+    display         : flex;
+    flex-direction  : column;
+    justify-content : center;
+    align-items     : center;
+    position        : relative;
+    height          : 300px;
+
+    &-h2 {
+        padding      : 10px;
+        font-size    : 26px;
+        text-align   : center;
+        margin-bottom: 10px;
+    }
+}
+
+
+//Модальное окно Корзина
+.modal-basket {
+    display         : none;
+    position        : fixed;
+    z-index         : 1;
+    left            : 0;
+    top             : 0;
+    width           : 100%;
+    height          : 100%;
+    overflow        : auto;
+    background-color: rgba(0, 0, 0, 0.5);
+    width           : 100%;
+}
+
+.modal-content-basket {
+    background-color: #fefefe;
+    margin          : 10% auto;
+    padding         : 40px;
+    border-radius   : 10px;
+    box-shadow      : 0px 0px 10px rgba(0, 0, 0, 0.3);
+    width           : 70%;
+    display         : flex;
+    flex-direction  : column;
+    justify-content : center;
+    align-items     : center;
+    position        : relative;
+
+    &-h2 {
+        padding      : 10px;
+        font-size    : 26px;
+        text-align   : center;
+        margin-bottom: 10px;
+    }
+
+    &-center {
+        display           : flex;
+        flex-direction    : column;
+        justify-content   : center;
+        align-items       : center;
+        // border         : 1px solid black;
+        padding           : 20px;
+        width             : 100%;
+    }
+
+    &-img {
+        position         : absolute;
+        width            : 100px;
+        top              : 50px;
+        left             : 50px;
+        background-size  : cover;
+        background-repeat: no-repeat;
+    }
+
+}
+
+
+.close-basket {
+
+    align-self   : end;
+    border       : 1px solid black;
+    border-radius: 5px;
+    padding      : 8px 15px 8px 15px;
+    cursor       : pointer;
+    box-shadow   : 0px 0px 10px rgba(0, 0, 0, 0.3);
+
+    &:hover {
+        box-shadow: 0 0 10px 2px black;
+
+    }
+}
+
+.basket-containers {
+    width          : 100%;
+    display        : flex;
+    flex-direction : column;
+    justify-content: center;
+    align-items    : center;
+
+
+}
+
+.basket-container {
+    width          : 100%;
+    display        : flex;
+    flex-direction : row;
+    justify-content: space-between;
+    align-items    : center;
+    margin-bottom  : 10px;
+    border         : 1px solid black;
+    padding        : 10px;
+    gap            : 20px;
+
+    &-number {
+        width: 10%;
+    }
+
+    &-prod {
+        display        : flex;
+        flex-direction : row;
+        justify-content: space-between;
+        align-items    : center;
+        width          : 80%;
+    }
+
+    &-btn {
+        margin-top   : 40px;
+        padding      : 15px;
+        cursor       : pointer;
+        font-size    : 18px;
+        font-weight  : 700;
+        border-radius: 10px;
+        border       : 0.2px solid black;
+        box-shadow   : 0px 0px 10px rgba(0, 0, 0, 0.3);
+
+        &:hover {
+            box-shadow: 0 0 10px 2px black;
+        }
+    }
+
+
+    &-delete {
+        width : 30px;
+        height: 30px;
+
+        &:hover {
+            cursor    : pointer;
+            box-shadow: 0px 0px 10px rgba(0, 0, 0, 0.3);
+        }
+    }
+}
+
+//////////////////////////////////////
+/// 
+/// 
+//Модальное окно Избранное
+.modal-favourite {
+    display         : none;
+    position        : fixed;
+    z-index         : 1;
+    left            : 0;
+    top             : 0;
+    width           : 100%;
+    height          : 100%;
+    overflow        : auto;
+    background-color: rgba(0, 0, 0, 0.5);
+    width           : 100%;
+
+}
+
+.modal-content-favourite {
+    background-color: #fefefe;
+    margin          : 10% auto;
+    padding         : 40px;
+    border-radius   : 10px;
+    box-shadow      : 0px 0px 10px rgba(0, 0, 0, 0.3);
+    width           : 70%;
+    display         : flex;
+    flex-direction  : column;
+    justify-content : center;
+    align-items     : center;
+    position        : relative;
+
+    &-h2 {
+        padding      : 10px;
+        font-size    : 26px;
+        text-align   : center;
+        margin-bottom: 10px;
+    }
+
+    &-center {
+        display           : flex;
+        flex-direction    : column;
+        justify-content   : center;
+        align-items       : center;
+        // border         : 1px solid black;
+        padding           : 20px;
+        width             : 100%;
+    }
+
+    &-img {
+        position         : absolute;
+        width            : 100px;
+        top              : 50px;
+        left             : 50px;
+        background-size  : cover;
+        background-repeat: no-repeat;
+    }
+
+}
+
+
+.close-favourite {
+
+    align-self   : end;
+    border       : 1px solid black;
+    border-radius: 5px;
+    padding      : 8px 15px 8px 15px;
+    cursor       : pointer;
+    box-shadow   : 0px 0px 10px rgba(0, 0, 0, 0.3);
+
+    &:hover {
+        box-shadow: 0 0 10px 2px black;
+
+    }
+}
+
+.favourite-containers {
+    width          : 100%;
+    display        : flex;
+    flex-direction : column;
+    justify-content: center;
+    align-items    : center;
+
+
+}
+
+.favourite-container {
+    width          : 100%;
+    display        : flex;
+    flex-direction : row;
+    justify-content: space-between;
+    align-items    : center;
+    margin-bottom  : 10px;
+    border         : 1px solid black;
+    padding        : 10px;
+    gap            : 20px;
+
+    &-number {
+        width: 10%;
+    }
+
+    &-prod {
+        display        : flex;
+        flex-direction : row;
+        justify-content: space-between;
+        align-items    : center;
+        width          : 80%;
+    }
+
+    &-btn {
+        margin-top   : 40px;
+        padding      : 15px;
+        cursor       : pointer;
+        font-size    : 18px;
+        font-weight  : 700;
+        border-radius: 10px;
+        border       : 0.2px solid black;
+        box-shadow   : 0px 0px 10px rgba(0, 0, 0, 0.3);
+
+        &:hover {
+            box-shadow: 0 0 10px 2px black;
+        }
+    }
+
+
+    &-delete {
+        width : 30px;
+        height: 30px;
+
+        &:hover {
+            cursor    : pointer;
+            box-shadow: 0px 0px 10px rgba(0, 0, 0, 0.3);
+        }
+    }
+}
+
+.empty-picture {
+    display: none;
+}
+
+
+.empty-picture-basket {
+    display: none;
+}
+
+
+//Связаться с анми 
+.call-me {
+    position: relative;
+    cursor  : pointer;
+}
+
+.call-me::after {
+    content         : "";
+    position        : absolute;
+    bottom          : 0;
+    left            : 0;
+    width           : 0;
+    /* Устанавливаем ширину 0, чтобы подчеркивание было невидимо */
+    height          : 2px;
+    background-color: black;
+    transition      : width 0.3s;
+    /* Добавляем анимацию перехода */
+}
+
+.call-me:hover::after {
+    width: 100%;
+    /* При наведении устанавливаем ширину 100% для отображения подчеркивания */
+}
+
+
+
+
+////////////////////////////////////////////////////////////////
+/// 
+.modal-call-me {
+    display         : none;
+    position        : fixed;
+    z-index         : 1;
+    left            : 0;
+    top             : 0;
+    width           : 100%;
+    height          : 100%;
+    overflow        : auto;
+    background-color: rgba(0, 0, 0, 0.5);
+    width           : 100%;
+}
+
+.modal-call-me-content {
+    background-color: white;
+    margin          : 10% auto;
+    padding         : 40px;
+    border-radius   : 10px;
+    box-shadow      : 0px 0px 10px rgba(0, 0, 0, 0.3);
+    width           : 20%;
+    display         : flex;
+    flex-direction  : column;
+    justify-content : center;
+    align-items     : center;
+    position        : relative;
+    height          : 400px;
+
+    &-name,
+    &-email {
+        padding      : 5px;
+        font-size    : 18px;
+        text-align   : center;
+        margin-bottom: 10px;
+        width        : 100%;
+
+        &:hover {
+            cursor: pointer;
+        }
+
+
+    }
+
+    &-title {
+        margin-bottom: 10px;
+        width        : 100%;
+        font-size    : 18px;
+        text-align   : center;
+    }
+
+
+    &-text {
+        font-size: 18px;
+
+        height       : 400px;
+        padding      : 5px;
+        border       : 1px solid gray;
+        border-radius: 5px;
+        resize       : vertical;
+        text-align   : center;
+        width        : 100%;
+        margin-bottom: 10px;
+    }
+
+    &-btn {
+        padding         : 10px;
+        font-size       : 18px;
+        text-align      : center;
+        margin-bottom   : 10px;
+        cursor          : pointer;
+        border-radius   : 5px;
+        width           : 100%;
+        border          : none;
+        background-color: #ff7b1d;
+    }
+}

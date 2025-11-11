@@ -1,0 +1,90 @@
+:root {
+    --focus_color: #5dceff;
+}
+
+.form-register {
+    width           : 400px;
+    display         : grid;
+    padding         : 32px;
+    padding-bottom  : 24px;
+    background-color: #fff;
+    border-radius   : 16px;
+    box-shadow      : 0 4px 16px black;
+    margin-top      : 85px;
+    margin-bottom   : 85px;
+
+    &-block {
+        display        : flex;
+        flex-direction : row;
+        justify-content: space-between;
+        align-items    : center;
+    }
+}
+
+.title-register {
+    font-size    : 24px;
+    font-weight  : 800;
+    margin-bottom: 16px;
+}
+
+.label-register {
+    position     : relative;
+    margin-bottom: 16px;
+}
+
+.input-register {
+    height       : 40px;
+    width        : 100%;
+    /* убрать обводку */
+    outline      : none;
+    padding      : 0 16px;
+    border-radius: 4px;
+    border       : 1px solid #ccc;
+}
+
+.input-register:focus,
+.label-register.filed .input-register {
+
+    border-color: var(--focus_color);
+}
+
+/* для того чтобы был цвет span как у input */
+.input-register:focus+.span-register,
+.label-register.filed .span-register {
+    cursor   : default;
+    top      : -8px;
+    left     : 8px;
+    font-size: 12px;
+    color    : var(--focus_color);
+}
+
+.span-register {
+    /* чтобы поместить внутрь input */
+    position        : absolute;
+    top             : 27%;
+    left            : 14px;
+    font-weight     : 300;
+    color           : #555;
+    background-color: #fff;
+    transition      : all 0.3s ease-in-out;
+    padding         : 0 4px;
+    cursor          : text;
+}
+
+
+.button-register {
+    /* выровнять один эдемент сетки grid */
+    justify-self: end;
+
+    background-color: var(--focus_color);
+    color           : #fff;
+    padding         : 10px 24px;
+    border-radius   : 4px;
+    margin-top      : 8px;
+    cursor          : pointer;
+}
+
+.button-register.disable {
+    pointer-events  : none;
+    background-color: #999;
+}
