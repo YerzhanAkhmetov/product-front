@@ -1,5 +1,6 @@
 // import Product from './models/product.js';
 import './styles/index.scss'
+import { escapeHtml } from './utils/escapeHtml.js'
 
 document.addEventListener("DOMContentLoaded", () => {
     getProductsMain();
@@ -22,20 +23,19 @@ function getProductsDivs(id, name, category, price, productImage, parentSelector
     const basketImage = require('./images/basket.png');
     const likeImage = require('./images/like.png');
     // const productImg = require(`./images/${productImage}`).default;
-    console.log(basketImage);
     const element = document.createElement("div");
     element.className = "cards"
     element.attributes.data = `${category}`;
     element.id = `${id}`;
     element.innerHTML = `
         <div class="cards-top" >
-            <img class="cards-img" src="${productImage}"
+            <img class="cards-img" src="${escapeHtml(productImage)}"
                 alt="" />
         </div>
         <div class="cards-bottom">
-            <h2 class="cards-h2">${name}</h2>
+            <h2 class="cards-h2">${escapeHtml(name)}</h2>
             <div class="cards-block">
-            <div class="cards-price">${price}</div> <span>₸</span>
+            <div class="cards-price">${escapeHtml(price)}</div> <span>₸</span>
             </div>           
             <div class="cards-baskets">
                 <div class="cards-basket">
@@ -332,8 +332,8 @@ function createFavouriteDivs(id, counter, name, price, parentSelector) {
     element.innerHTML = `
         <div class="favourite-container-number">${counter}</div>
         <div class="favourite-container-prod">
-         <div class="favourite-container-name">${name}</div>
-            <div class="favourite-container-name">${price} ₸</div>
+         <div class="favourite-container-name">${escapeHtml(name)}</div>
+            <div class="favourite-container-name">${escapeHtml(price)} ₸</div>
         </div>
         <img src="${deleteImages}" alt="" class="favourite-container-delete">`;
 
@@ -421,8 +421,8 @@ function createBasketDivs(id, counter, name, price, parentSelector) {
     element.innerHTML = `
         <div class="basket-container-number">${counter}</div>
         <div class="basket-container-prod">
-            <div class="basket-container-name">${name}</div>
-            <div class="basket-container-price">${price} ₸</div>
+            <div class="basket-container-name">${escapeHtml(name)}</div>
+            <div class="basket-container-price">${escapeHtml(price)} ₸</div>
         </div>
         <img src="${deleteImages}" alt="" class="basket-container-delete">`;
     document.querySelector(parentSelector).append(element);

@@ -1,8 +1,14 @@
 import './styles/index.scss'
+import { escapeHtml } from './utils/escapeHtml.js'
 document.addEventListener("DOMContentLoaded", () => {
-    getProducts();
     let objAuth = JSON.parse(localStorage.getItem("auth"));
+    // ⚠️ Это не защита (нет серверной авторизации) — только чтобы страница не падала без входа
+    if (!objAuth || !objAuth.name) {
+        window.location.href = 'auth.html';
+        return;
+    }
     document.querySelector(".header-nav-icons-admin").innerText = objAuth.name;
+    getProducts();
 })
 
 
@@ -43,10 +49,10 @@ function createProductDiv(counter, id, name, price, description, category, produ
     element.id = `${id}`;
     element.innerHTML = `
         <div class="section-product-id">${counter}</div>
-        <div class="section-product-name">${name}</div>
+        <div class="section-product-name">${escapeHtml(name)}</div>
         <div class="section-product-detail">
-            <div class="section-product-category">${category}</div>
-            <div class="section-product-price">${price}</div>
+            <div class="section-product-category">${escapeHtml(category)}</div>
+            <div class="section-product-price">${escapeHtml(price)}</div>
             <div class="section-product-btns">
                 <img src=${editImage} alt="" class="section-product-btns-edit">
                 <img src=${deleteImages} alt="" class="section-product-btns-delete">
@@ -295,7 +301,7 @@ async function sendProduct(url, formData) {
                 let data = response.json();
                 data.then(res => {
                     if (res.name !== undefined) {
-                        alert(res.price.message);
+                        alert(res.name.message);
                     }
                     if (res.category !== undefined) {
                         alert(res.category.message);
@@ -306,7 +312,7 @@ async function sendProduct(url, formData) {
                     if (res.productImage !== undefined) {
                         alert(res.productImage.message);
                     }
-                    if (res.price.nmessageame !== undefined) {
+                    if (res.price !== undefined) {
                         alert(res.price.message);
                     }
 
